@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complete Quiz</title>
+<style>
+    body { 
+        font-family: Arial, sans-serif; 
+        margin: 20px; 
+        text-align: center; 
+    }
+    .question { 
+        margin-bottom: 25px; 
+        text-align: left; 
+        max-width: 600px; 
+        margin-left: auto; 
+        margin-right: auto; 
+        padding: 15px; 
+        border: 1px solid #ccc; 
+        border-radius: 8px; 
+        background-color: #f9f9f9; 
+    }
+    input[type="text"] {
+         padding: 5px; 
+         width: 100%; 
+         margin-top: 5px; 
+    }
+    button { 
+        padding: 10px 20px; 
+        margin-top: 20px; 
+    }
+    .feedback {
+         margin-top: 8px; 
+         font-weight: bold; 
+    }
+    .correct {
+         color: green; 
+    }
+    .incorrect {
+         color: red; 
+    }
+    .options {
+         display: flex; 
+         flex-direction: column; 
+         align-items: flex-start; 
+         margin-left: 15px; 
+         margin-top: 5px; 
+    }
+    .options label {
+         margin-bottom: 5px; 
+         display: flex; 
+         align-items: center; 
+    }
+    .options input {
+         margin-right: 8px; 
+    }
+</style>
+</head>
+<body>
+
+<h2 style="text-align:center;">Answer the Questions</h2>
+<h2 style="text-align:center;">Section-A</h2>
+
+<div id="quiz"></div>
+
+<button onclick="submitQuiz()">Submit</button>
+
+<div id="result"></div>
+
+<script>
+   
+    const textQuestions = [
+        { question: "Who is the father of computer?", answer: "Charles Babbage" },
+        { question: "What is 3+2?", answer: "5" },
+        { question: "What is the capital city of Nepal?", answer: "Kathmandu" },
+        { question: "What is the indication of addition?", answer: "+" },
+        { question: "National Bird of Nepal?", answer: "Danphe" },
+        { question: "National flower of Nepal?", answer: "Rhododendron" },
+        { question: "Cost of a plastic glass?", answer: "4" },
+        { question: "Where is the Giga Info tech located?", answer: "Sankhamul" },
+        { question: "Where does an aeroplane fly?", answer: "sky" },
+    ];
+
+   
+    const quizData = [
+        { question: "What is 2 + 2?", 
+            options: ["3", "4", "5", "6"], 
+                answer: "4" 
+        },
+        { question: "Which class belongs to snakes?", 
+            options: ["Reptile", "Vertebrates", "Amphibians", "Invertebrates"], 
+                answer: "Reptile"
+         },
+        { question: "What is the capital of USA?", 
+            options: ["Berlin", "Ohio", "Texas", "Washington DC"], 
+                answer: "Washington DC" 
+        },
+        { question: "What is the color of apple?", 
+            options: ["Green", "Yellow", "Red", "Blue"], 
+                answer: "Red" 
+        },
+        { question: "What is the atomic symbol of iron?", 
+            options: ["Ne", "Fe", "Xe", "He"], 
+                answer: "Fe" 
+        }
+    ];
+
+    const quizContainer = document.getElementById('quiz');
+
+    
+    textQuestions.forEach((q, index)=> {
+        const div = document.createElement('div');
+        div.className = 'question';
+        div.innerHTML = `
+            <p>${index + 1}. ${q.question}</p>
+            <input type="text" id="textQ${index}" placeholder="Your answer">
+            <div class="feedback" id="textFeedback${index}"></div>
+        `;
+        quizContainer.appendChild(div);
+    });
+
+    
+    const mcqHeadingDiv = document.createElement('div');
+    mcqHeadingDiv.style.textAlign = "center";
+    mcqHeadingDiv.style.marginTop = "30px";
+    mcqHeadingDiv.innerHTML = `
+        <h2>Section-B</h2>
+        <p>Multiple Choice Questions</p>
+    `;
+    quizContainer.appendChild(mcqHeadingDiv);
+
+    
+    quizData.forEach((q, index) => {
+        const div = document.createElement('div');
+        div.className = 'question';
+
+       
+        const questionText = document.createElement('p');
+        questionText.textContent = `${textQuestions.length + index + 1}. ${q.question}`;
+        div.appendChild(questionText);
+
+        
+        const optionsDiv = document.createElement('div');
+        optionsDiv.className = 'options';
+
+        q.options.forEach(option => {
+            const label = document.createElement('label');
+            const input = document.createElement('input');
+            input.type = 'radio';
+            input.name = `mcq${index}`;
+            input.value = option;
+
+            label.appendChild(input);
+            label.appendChild(document.createTextNode(option));
+            optionsDiv.appendChild(label);
+        });
+
+        div.appendChild(optionsDiv);
+
+        
+        const feedbackDiv = document.createElement('div');
+        feedbackDiv.id = 'mcqFeedback${index}';
+        feedbackDiv.className = 'feedback';
+        div.appendChild(feedbackDiv);
+
+        quizContainer.appendChild(div);
+    });
+
+   
+    function submitQuiz() {
+        let score = 0;
+
+       
+        textQuestions.forEach((q, index) => {
+            const userAnswer = document.getElementById('textQ${index}').value.trim();
+            const feedbackDiv = document.getElementById('textFeedback${index}');
+
+            if (userAnswer.toLowerCase() === q.answer.toLowerCase()) {
+                feedbackDiv.textContent = "Correct!";
+                feedbackDiv.className = 'feedback correct';
+                score++;
+            } else {
+                feedbackDiv.textContent = 'Incorrect! Correct answer: ${q.answer}';
+                feedbackDiv.className = 'feedback incorrect';
+            }
+        });
+
+      
+        quizData.forEach((q, index) => {
+            const selected = document.querySelector('input[name="mcq${index}"]:checked');
+            const feedbackDiv = document.getElementById('mcqFeedback${index}');
+
+            if (selected && selected.value === q.answer) {
+                feedbackDiv.textContent = "Correct!";
+                feedbackDiv.className = 'feedback correct';
+                score++;
+            } else {
+                feedbackDiv.textContent = 'Incorrect! Correct answer: ${q.answer}';
+                feedbackDiv.className = 'feedback incorrect';
+            }
+        });
+
+        document.getElementById('result').innerHTML = '<h3>Your Score: ${score} / ${textQuestions.length + quizData.length}</h3>';
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table</title>
+    <style>
+        .table-bordered td, .table-bordered th
+        {
+            border: 1px solid #181818 !important;
+        }
+    </style>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+  <div class="table-responsive">
+    <table class="table table-bordered border-dark text-center">
+        <thead>
+           <tr>
+            <td rowspan="2">col1</td>
+            <td rowspan="2" colspan="2">col2</td>
+            
+            <td colspan="3">col4</td>
+          
+           </tr>
+            <tr>
+                <td>r2c4</td>
+                <td colspan="2">r2c5</td>
+            </tr>
+            <tr>
+                <td>r3c1</td>
+                <td>r3c2</td>
+                <td>r3c3</td>
+                <td>r3c4</td>
+                <td colspan="2" >r3c5</td>
+            </tr>
+            <tr>
+                <td rowspan="5">r4c1</td>
+                <td rowspan="5">r4c2</td>
+                <td rowspan="5">r4c3</td>
+                <td colspan="2" rowspan="5">r4c4</td>
+                <td colspan="2" rowspan="5">r4c5</td>
+                
+                
+            </tr>
+            <tr>
+            </tr>
+            <tr>
+            </tr>
+            <tr>
+            </tr>
+            <tr>
+            </tr>
+            <tr>
+                <td>r9c1</td>
+                <td>r9c2</td>
+                <td>r9c3</td>
+                <td colspan="3">r9c4</td>
+               
+            </tr>
+      </thead>
+    </table>
+    </div>
+    </div>
+</body>
+</html>

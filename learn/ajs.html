@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+<style>
+    .top-bar{
+        text-align: right;
+        font-size: 20px;
+        font-weight: 100;
+        width: 100%;
+        height: 100%;
+        background-color: darkgrey;
+        padding: 0%;
+    }
+.navbar {
+    display: flex;
+    padding: 10px 20px;
+    justify-content: space-between;
+    gap: 20px;
+    align-items: center;
+}
+
+.nav-list{
+    padding: 2rem;
+    text-align: center;
+}
+
+.logo {
+    padding-left: 50px;
+    display: flex;   
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: black;
+}
+
+.logo img {
+    height: 100px;
+    display: block;
+}
+
+.logo p {
+    color: green;
+    margin: 50;
+    padding: 10px;
+    line-height: 1.3;
+    font-size: 25px;
+    font-family: cursive;
+}
+.logo span{
+    color: blue;
+}
+.right-text {
+    padding-right: 50;
+    margin-right: 10;
+    font-size: 20px;
+    font-weight: 600;
+    color: cadetblue;
+    font-family: cursive;
+    font-size: 30px;
+}
+h1{
+    text-align: center;
+    font-family: 'Times New Roman', Times, serif ;
+    font-size: 40px;
+}
+
+body {
+    font-family: Arial, sans-serif;
+}
+
+.form-section{
+    
+    
+    padding: 20px;
+    border: 1px solid #130c0c;
+    border-radius: 10px;
+    background-color: #f9f9f9;
+}
+
+.form-section input,
+.form-section textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    box-sizing: border-box;
+    font-size: 16px;
+}
+
+.name-fields{
+        display: flex;
+        gap: 60px;
+}
+
+.form-group{
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    margin-bottom: 15px;
+}
+.address-fields{
+    gap: 50px;
+    display: flex;
+   
+}
+
+.radio-type{
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 20px;
+    padding-left: 40px;
+}
+
+
+</style>
+</head>
+
+<body>
+<header>
+    <div class="top-bar">
+        We are linked with: Solihull Schoool, UK | Maliyadeva Model School, Srilanka | St. Mary's Christian School, India
+    </div>
+    <nav class="navbar">
+        <a href="#" class="logo">
+            <img src="images/ajslogo.png" alt="logo">
+            <p>
+                <b>अनल ज्योति बोर्डिङ स्कुल</b><br>
+                <span><b>Annal Jyoti Boarding School</b></span>
+            </p>
+            
+        </a>
+        <div class="right-text">
+            A Quest for Perfection
+        </div>    
+    </nav>
+</header>
+
+<div class=" card form-group">
+    <label style="font-size: 30px; padding-left: 30px;"><br><br><b>Admission type</b></label>
+    <p style="padding-left: 30px; font-size: 20px;">Please mark the category of student you are</p>
+    <div class="radio-group px-md-4">
+        <label>
+            <input type="radio" name="admission" value="new" required>
+            New Admission
+        </label>
+        <label>
+            <input type="radio" name="transfer" value="new" required>
+            Transfer
+        </label>
+    </div>
+</div>
+<h1>Admission Form</h1>
+<section class="form-section">
+    <h2 style="font-size: 30px;">Personal Information:</h2>
+    <form action="#" method="post">
+       <div class="name-fields">
+        <div class="form-group">
+            <label for="first-name">First Name</label>
+            <input type="text" id="first-name" name="first-name" placeholder="Enter your first name" required>
+        </div>
+        <div class="form-group">
+            <label for="middle-name">Middle Name</label>
+            <input type="text" id="middle-name" name="middle-name" placeholder="Enter your middle name">
+        </div>
+        <div class="form-group">
+            <label for="last-name">Last Name</label>
+            <input type="text" id="last-name" name="last-name" placeholder="Enter your last name" required>
+        </div>
+       </div>
+        <div class="address-fields">
+            
+        <div class="form-group">
+            <label for="address">Address</label>
+            <input type="text" id="address" name="address" placeholder="Enter your address" required> 
+        </div>
+         <div class="form-group">
+            <label for="city">City</label>
+            <input type="text" id="city" name="city" placeholder="Enter your city" required> 
+        </div>
+         <div class="form-group">
+            <label for="state">State</label>
+            <input type="text" id="state" name="state" placeholder="Enter your city" required> 
+        </div>
+         <div class="form-group">
+            <label for="postcode">Postal Code</label>
+            <input type="number" id="postcode" name="postcode" placeholder="Enter postcode" required> 
+        </div>
+        </div>
+        <div class="form-group ">
+            <label for="email">E-mail</label>
+            <input type="text" id="email" placeholder="Enter your email" required>
+        </div>
+        </div>
+       </div>
+
+       
+    </form>
+</section>
+</body>
+</html>

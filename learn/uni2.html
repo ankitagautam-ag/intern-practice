@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uni website</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-4">
+    <form>
+    <div class="container">
+    <nav class="logo">
+        <img src="uniglobe.jpg" class="p-4 w-100">
+    </nav>
+</div>
+
+ 
+  <div class="card mt-3 p-4 bg-light">
+    <h5 class="text-primary font-italic">Preferred Program *</h5>
+    <div class="row mt-3">
+
+      <div class="col-md-3">
+        <input type="radio" name="program" value="BBA" style="font-size: 40px;"> <b>BBA</b>
+      </div>
+
+      <div class="col-md-3">
+        <input type="radio" name="program" value="BBA(Finance)"> <b>BBA(Finance)</b>
+      </div>
+
+      <div class="col-md-3">
+        <input type="radio" name="program" value="BCSIT"> <b>BCSIT</b>
+      </div>
+
+      
+      <div class="col-md-3">
+        <input type="radio" name="program" value="MBA"> <b>MBA</b>
+      </div>
+
+      
+      <div class="col-md-3">
+        <input type="radio" name="program" value="MBA(Finance)"> <b>MBA(Finance)</b>
+      </div>
+
+    </div>
+  </div>
+
+
+  <div class="card mt-4 p-4 bg-light">
+    <h5 class="text-primary font-italic">Personal Information</h5>
+
+   
+    <div class="row mt-3">
+      <div class="col-md-4">
+        <label><b>FIRST NAME <span class="text-danger">*</span></b></label>
+        <input type="text" class="form-control" placeholder="Enter First Name" required>
+      </div>
+
+      <div class="col-md-4">
+        <label><b>MIDDLE NAME</b></label>
+        <input type="text" class="form-control" placeholder="Enter Middle Name">
+      </div>
+
+      <div class="col-md-4">
+        <label><b>LAST NAME <span class="text-danger">*</span></b></label>
+        <input type="text" class="form-control" placeholder="Enter Last Name" required>
+      </div>
+    </div>
+
+  
+    <div class="row mt-4">
+      <div class="col-md-4">
+        <label><b>GENDER <span class="text-danger">*</span></b></label>
+        <select class="form-control" required>
+          <option selected disabled>--Select--</option>
+          <option>Male</option>
+          <option>Female</option>
+          <option>Other</option>
+        </select>
+      </div>
+
+      <div class="col-md-4">
+        <label><b>NATIONALITY <span class="text-danger">*</span></b></label>
+        <select class="form-control" required>
+          <option selected disabled>--Select--</option>
+          <option>Nepalese</option>
+          <option>Indian</option>
+          <option>Chinese</option>
+          <option>Japanese</option>
+          <option>Italian</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+   
+    <div class="row mt-4">
+      <div class="col-md-4">
+        <label><b>STUDENT MOBILE NO *</b></label>
+        <input type="tel" class="form-control" placeholder="98XXXXXXXX" required>
+      </div>
+
+      <div class="col-md-4">
+        <label><b>PERSONAL EMAIL *</b></label>
+        <input type="email" class="form-control" placeholder="example@gmail.com" required>
+      </div>
+
+      <div class="col-md-4">
+        <label><b>HOME DISTRICT *</b></label>
+        <select class="form-control" required>
+          <option selected disabled>--Select--</option>
+          <option>Kathmandu</option>
+          <option>Bhaktapur</option>
+          <option>Lalitpur</option>
+          <option>Pokhara</option>
+          <option>Chitwan</option>
+          <option>Jhapa</option>
+          <option>Other</option>
+        </select>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="container mt-4">
+<div class="card mt-4 p-4 bg-light">
+  <h5 class="text-primary font-italic">Academic Information</h5>
+
+ 
+  <div class="row mt-3">
+    <div class="col-md-4">
+      <label><b>SCHOOL GPA <span class="text-danger">*</span></b></label>
+      <input type="text" class="form-control" placeholder="School GPA" required>
+    </div>
+    <div class="col-md-4">
+      <label><b>11 GPA</b></label>
+      <input type="num" class="form-control" placeholder="11 GPA" required>
+    </div>
+    <div class="col-md-4">
+      <label><b>12 GPA <span class="text-danger">*</span></b></label>
+      <input type="num" class="form-control" placeholder="12 GPA" required>
+    </div>
+  </div>
+
+ 
+  <div class="row mt-4">
+    <div class="col">
+      <label><b>PREVIOUS SCHOOL/COLLEGE</b></label>
+      <input type="text" class="form-control" placeholder="Previous school/College" required>
+    </div>
+  </div>       
+       </div>
+       <div class="card mt-4 p-4 bg-light">
+        <h5 class="text-primary font-italic">Guardian Info</h5>
+        <div class="row">
+            <div class="col-md-6">
+                <label><b>GUARDIAN NAME<span class="text-danger">*</span></b></label>
+                <input type="text" class="form-control" placeholder="Enter Guardian's Name" required>
+            </div>
+            <div class="col-md-6">
+                <label><b>GUARDIAN MOBILE <span class="text-danger">*</span></b></label>
+                <input type="tel" class="form-control" placeholder="Enter Guardian's Mobile No" required>
+            </div>
+
+        </div>
+       </div>
+       <div class="card mt-4 p-4 bg-light">
+            <div class="mb-4">
+                <div class="d-flex align-items-center">
+                    <a href="#" class="text-decoration-none text-primary me-2">BachelorsSampleQuestion.pdf</a>
+                    <i class="bi bi-download text-secondary small"></i>
+                </div>
+                <div class="text-muted small" style="font-size: 0.75rem;">Uploaded on 2025-07-25</div>
+            </div>
+
+            <div class="mb-2">
+                <div class="d-flex align-items-center">
+                    <a href="#" class="text-decoration-none text-primary me-2">MastersSampleQuestion.pdf</a>
+                   
+                </div>
+                <div class="text-muted small" style="font-size: 0.75rem;">Uploaded on 2025-07-25</div>
+            </div>
+        </div>
+    </div>
+    </div>
+       </div> 
+        </form>
+   
+</body>
+</html>

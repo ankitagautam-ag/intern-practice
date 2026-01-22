@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Watch</title>
+</head>
+<style>
+    
+    body { 
+      background-color: rgb(175, 181, 181);  
+      text-align: center; 
+      margin-top: 100px; 
+      font-size: 100px; 
+    }
+
+    .box{
+    width:80px;
+    height:80px;
+    display:inline-block;
+    margin:10px;
+    border:2px solid black;
+    font-size:30px;
+    line-height:80px;
+    cursor:pointer;
+  }
+  
+
+</style>
+<body>
+
+<h2 id="watch" style="color: white;">00:00:00</h2>
+
+<script>
+function clock() {
+    let d = new Date();
+    document.getElementById("watch").innerHTML = d.toLocaleTimeString();
+}
+setInterval(clock, 1000);
+</script>
+
+
+<h5>Now let's play a game</h5>
+<h5>Find the correct box!</h5>
+
+<div id="game">
+  <div class="box" onclick="check(0)">A</div>
+  <div class="box" onclick="check(1)">B</div>
+  <div class="box" onclick="check(2)">C</div>
+</div>
+
+<script>
+let correct = Math.floor(Math.random()*1); 
+
+function check(n){
+  if(n == correct){
+    alert("Correct! You Win!");
+    location.reload();
+  } else {
+    alert("Wrong box, try again!");
+  }
+}
+</script>
+</body>
+</html>

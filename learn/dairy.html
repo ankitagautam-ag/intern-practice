@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Milk Product with Quantity</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            margin-top: 50px;
+        }
+
+        #product {
+            width: 200px;
+            height: 200px;
+            background-color: skyblue;
+            margin: 20px auto;
+            line-height: 200px;
+            border-radius: 10px;
+            position: relative;
+            font-weight: bold;
+        }
+
+        .highlight {
+            border: 3px solid orange;
+        }
+
+        .quantity-box {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 140px;
+            margin: 15px auto;
+        }
+
+        .quantity-box button {
+            padding: 5px 12px;
+            margin: 0 5px;
+            cursor: pointer;
+        }
+
+        #qty {
+            font-weight: bold;
+            min-width: 30px;
+            display: inline-block;
+        }
+
+        
+        #info {
+            font-size: 14px;
+            color: #555;
+            margin-top: 5px;
+        }
+
+        #requiredAmt {
+            font-size: 16px;
+            color: #00796b;
+            margin-top: 10px;
+            font-weight: bold;
+        }
+
+        button {
+            padding: 8px 12px;
+            margin: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Milk</h2>
+
+    <div id="product">Milk</div>
+
+    
+    <div class="quantity-box">
+        <button id="decreaseBtn">-</button>
+        <span id="qty">0</span>
+        <button id="increaseBtn">+</button>
+    </div>
+
+    
+    <div id="info">You can add as many litres as you want!</div>
+
+    
+    <div id="requiredAmt">Required amount of milk: 0 litres</div>
+
+    
+    <button id="highlightBtn">Highlight</button>
+    <button id="fadeBtn">Show / Hide</button>
+    <button id="moveBtn">Move</button>
+
+    <script>
+        $(document).ready(function() {
+
+            let quantity = 1;
+
+            
+            function updateRequiredAmt() {
+                $("#requiredAmt").text("Required amount of milk: " + quantity + " litres");
+            }
+
+           
+            $("#highlightBtn").click(function() {
+                $("#product").toggleClass("highlight");
+            });
+
+           
+            $("#fadeBtn").click(function() {
+                $("#product").fadeToggle(800);
+            });
+
+            
+            $("#moveBtn").click(function() {
+                $("#product").animate({ left: "+=100px" }, 500)
+                             .animate({ left: "-=100px" }, 500);
+            });
+
+            
+            $("#increaseBtn").click(function() {
+                quantity++;
+                $("#qty").text(quantity);
+                updateRequiredAmt();
+            });
+
+           
+            $("#decreaseBtn").click(function() {
+                if(quantity > 1) {
+                    quantity--;
+                    $("#qty").text(quantity);
+                    updateRequiredAmt();
+                }
+            });
+
+        });
+    </script>
+
+</body>
+</html>

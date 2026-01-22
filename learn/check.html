@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Simple Questions</title>
+    <style>
+        body { 
+            font-family: Arial; 
+            margin: 20px; 
+        }
+        .box { 
+            border:1px solid #ccc; 
+            padding:15px; 
+            margin:15px auto; 
+            width:90%; 
+            max-width:600px; 
+            border-radius:8px; 
+            background:#f9f9f9; 
+            text-align:left; 
+        }
+        .green { 
+            color:green; 
+            font-weight:bold; 
+        }
+        .red {
+             color:red; 
+             font-weight:bold; 
+        }
+    </style>
+</head>
+<body>
+<h2 style="text-align: center;">Section-A</h2>
+<h3 style="text-align: center;">Very Short Answer Questions</h3>
+
+
+<div class="box">
+    <p>Who is the Father of computer?</p>
+    <input type="text" id="q1" placeholder="Answer here">
+    <div id="f1"></div>
+</div>
+
+<div class="box">
+    <p>What is the value of 3 + 2?</p>
+    <input type="text" id="q2" placeholder="Answer here">
+    <div id="f2"></div>
+</div>
+
+<div class="box">
+    <p>Which is the Capital city of Nepal?</p>
+    <input type="text" id="q3" placeholder="Answer here">
+    <div id="f3"></div>
+</div>
+<h2 style="text-align: center;">Section-B</h2>
+<h3 style="text-align: center;">Multiple Choice Questions</h3>
+
+<div class="box">
+    <p>What is the value of 2 + 2?</p>
+    <input type="radio" name="q4" value="3"> 3<br>
+    <input type="radio" name="q4" value="4"> 4<br>
+    <input type="radio" name="q4" value="5"> 5<br>
+    <input type="radio" name="q4" value="6">6<br>
+    <div id="f4"></div>
+</div>
+
+<div class="box">
+    <p> Which class of animals does snakes lies?</p>
+    <input type="radio" name="q5" value="Amphibian"> Amphibian<br>
+    <input type="radio" name="q5" value="Reptile"> Reptile<br>
+    <input type="radio" name="q5" value="Bird"> Bird<br>
+    <input type="radio" name="q5" value="Vertebrates"> Vertebrates<br>
+    <div id="f5"></div>
+</div>
+
+<div class="box">
+    <p> What is the indication of addition?</p>
+    <input type="radio" name="q6" value="+"> +<br>
+    <input type="radio" name="q6" value="-"> -<br>
+    <input type="radio" name="q6" value="^"> ^<br>
+    <input type="radio" name="q6" value="/"> /<br>
+    <div id="f6"></div>
+</div>
+
+<div class="box">
+    <p> What is the capital of USA?</p>
+    <input type="radio" name="q7" value="Berlin"> Berlin<br>
+    <input type="radio" name="q7" value="Ohio"> Ohio<br>
+    <input type="radio" name="q7" value="Texas"> Texas<br>
+    <input type="radio" name="q7" value="Washington DC"> Washington DC<br>
+    <div id="f7"></div>
+</div>
+
+<div class="box">
+    <p> What is the atomic symbol of iron?</p>
+    <input type="radio" name="q8" value="Xe"> Xe<br>
+    <input type="radio" name="q8" value="He"> He<br>
+    <input type="radio" name="q8" value="Fe"> Fe<br>
+    <input type="radio" name="q8" value="K">K<br>
+    <div id="f8"></div>
+</div>
+
+<div style="text-align:center; margin-top:20px;">
+    <button onclick="checkQuiz()">Submit</button>
+</div>
+<h3 id="score"></h3>
+
+<script>
+function checkQuiz() {
+    let score = 0;
+
+    
+    const textAnswers = ["Charles Babbage", "5", "Kathmandu"];
+    for(let i=1; i<=3; i++){
+        let answer = document.getElementById("q"+i).value.trim();
+        let feedback = document.getElementById("f"+i);
+        if(answer.toLowerCase() === textAnswers[i-1].toLowerCase()){
+            feedback.textContent = "Correct!";
+            feedback.className = "green";
+            score++;
+        } else {
+            feedback.textContent = "Ohh! your answer is wrong..The correct answer is: "+textAnswers[i-1];
+            feedback.className = "red";
+        }
+    }
+
+    
+    const mcqAnswers = ["4", "Reptile", "+", "Washington DC", "Fe"];
+    for(let i=4; i<=8; i++){
+        let options = document.getElementsByName("q"+i);
+        let feedback = document.getElementById("f"+i);
+        let selected = "";
+        for(let opt of options){
+            if(opt.checked) selected = opt.value;
+        }
+        if(selected === mcqAnswers[i-4]){
+            feedback.textContent = "Correct!";
+            feedback.className = "green";
+            score++;
+        } else {
+            feedback.textContent = "You're wrong..The correct answer is: "+mcqAnswers[i-4];
+            feedback.className = "red";
+        }
+    }
+
+    document.getElementById("score").textContent = "Score: " + score + " / 8";
+}
+</script>
+
+</body>
+</html>

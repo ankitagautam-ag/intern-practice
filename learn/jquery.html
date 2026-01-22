@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>jQuery addClass Project</title>
+
+    
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            text-align: center;
+            margin-top: 100px;
+            font-family: Arial;
+        }
+
+        #box {
+            width: 150px;
+            height: 150px;
+            background-color: rgb(196, 211, 216);
+            margin: 20px auto;
+            line-height: 150px;
+        }
+
+        #box img{
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        button {
+            padding: 12px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+
+      
+        .red {
+            background-color: red;
+            color: white;
+        }
+
+    </style>
+</head>
+
+<body style="background-color: darksalmon;">
+
+    <h2>JQuery Practice</h2>
+
+    <div id="box">
+        <img src="doraemon.webp" alt="It's doraemon">
+    </div>
+
+    <button id="addBtn">Add the Color</button>
+    <button id="removeBtn">Remove added Color</button>
+
+    <button id="showBtn">Click to see</button>
+    <button id="hideBtn">Click to hide</button>
+    <button id="toggleBtn">Toggle</button>
+
+    <button id="slideBtn">Slide Me</button>
+   
+
+
+
+    
+   
+
+    <script>
+        $(document).ready(function () {
+
+            $("#addBtn").click(function () {
+                $("#addBtn").addClass("red");
+                alert("Red class is added!");
+            });
+
+            $("#removeBtn").click(function () {
+                $("#addBtn").removeClass("red");
+                alert("Red class is removed!");
+            });
+
+            $("#showBtn").click(function(){
+                $("#box").show();
+            });
+
+            $("#hideBtn").click(function(){
+                $("#box").hide();
+                alert("Click OK or Enter to hide the Box")
+            });
+
+            $("#toggleBtn").click(function(){
+                $("#box").toggle();
+            });
+
+            $("#slideBtn").click(function(){
+                $("#box").slideToggle(1000);
+            });
+
+        });
+    </script>
+
+</body>
+</html>
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Registration Form</title>
+
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .register-box {
+            background: #fff;
+            padding: 25px;
+            width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .register-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        label {
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .error {
+            color: red;
+            font-size: 13px;
+            margin-top: 4px;
+            display: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007bff;
+            border: none;
+            color: white;
+            font-size: 16px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+<div class="register-box">
+    <h2>Registration Form</h2>
+
+    <form id="registerForm">
+
+        <div class="form-group">
+            <label for="fullname">Full Name</label>
+            <input type="text" id="fullname">
+            <div class="error" id="nameError">Full name is required</div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email">
+            <div class="error" id="emailError">Email is required</div>
+        </div>
+
+        <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password">
+            <div class="error" id="passwordError">Password is required</div>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword">
+            <div class="error" id="confirmPasswordError">Confirm password is required</div>
+        </div>
+
+        <button type="submit">Register</button>
+
+    </form>
+</div>
+
+<script>
+$(document).ready(function () {
+
+    $("#registerForm").submit(function (e) {
+        e.preventDefault();
+        $(".error").hide();
+
+        let isValid = true;
+
+        let fullname = $("#fullname").val().trim();
+        let email = $("#email").val().trim();
+        let password = $("#password").val();
+        let confirmPassword = $("#confirmPassword").val();
+
+        if (fullname === "") {
+            $("#nameError").show();
+            isValid = false;
+        }
+
+        if (email === "") {
+            $("#emailError").show();
+            isValid = false;
+        }
+
+        if (password === "") {
+            $("#passwordError").show();
+            isValid = false;
+        }
+
+        if (confirmPassword === "") {
+            $("#confirmPasswordError")
+                .text("Confirm password is required")
+                .show();
+            isValid = false;
+        } else if (password !== confirmPassword) {
+            $("#confirmPasswordError")
+                .text("Passwords do not match")
+                .show();
+            isValid = false;
+        }
+
+        if (isValid) {
+            alert("Registration successful!");
+            // submit form to server here
+        }
+    });
+
+});
+</script>
+
+</body>
+</html>
+
+
+
+$("#registerForm").submit(function (e) {
+        e.preventDefault();
+        $(".error").hide();
+
+        let isValid = true;
+
+        let fullname = $("#fullname").val().trim();
+        let email = $("#email").val().trim();
+        let password = $("#password").val();
+        let confirmPassword = $("#confirmPassword").val();
+
+        if (fullname === "") {
+            $("#nameError").show();
+            isValid = false;
+        }
+
+        if (email === "") {
+            $("#emailError").show();
+            isValid = false;
+        }
+
+        if (password === "") {
+            $("#passwordError").show();
+            isValid = false;
+        }
+
+        if (confirmPassword === "") {
+            $("#confirmPasswordError")
+                .text("Confirm password is required")
+                .show();
+            isValid = false;
+        } else if (password !== confirmPassword) {
+            $("#confirmPasswordError")
+                .text("Passwords do not match")
+                .show();
+            isValid = false;
+        }
+
+        if (isValid) {
+            alert("Registration successful!");
+            
+        }
+    });
